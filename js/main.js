@@ -115,8 +115,7 @@
      Build the projects grid — one card per folder
      ------------------------------------------------------------------ */
 
-  var arrowRight =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var arrowRight = '<i data-lucide="arrow-right"></i>';
 
   function buildProjects(container) {
     if (!container) return;
@@ -234,6 +233,29 @@
   }
 
   /* ------------------------------------------------------------------
+     Back to top
+     ------------------------------------------------------------------ */
+
+  function setupBackToTop() {
+    var top = document.querySelector(".footer__top");
+    if (!top) return;
+    top.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Lucide icons — initialize after dynamic markup is built
+     ------------------------------------------------------------------ */
+
+  function initLucide() {
+    if (window.lucide && typeof lucide.createIcons === "function") {
+      lucide.createIcons();
+    }
+  }
+
+  /* ------------------------------------------------------------------
      Footer year
      ------------------------------------------------------------------ */
 
@@ -251,7 +273,9 @@
     buildProjects(document.querySelector("[data-projects]"));
     setupNav();
     setupScrollState();
+    setupBackToTop();
     setupYear();
     observeReveals();
+    initLucide();
   });
 })();
