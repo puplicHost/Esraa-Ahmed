@@ -92,7 +92,7 @@
     if (!container) return;
     container.innerHTML = LOGOS.map(function (src, i) {
       return (
-        '<div class="brand-card">' +
+        '<div class="logo-card">' +
         '<img src="' + src + '" alt="Client logo ' + (i + 1) + '" loading="lazy" decoding="async">' +
         "</div>"
       );
