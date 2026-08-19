@@ -237,9 +237,9 @@
      ------------------------------------------------------------------ */
 
   function setupBackToTop() {
-    var top = document.querySelector(".footer__top");
-    if (!top) return;
-    top.addEventListener("click", function (e) {
+    var topBtn = document.querySelector(".footer__top-btn");
+    if (!topBtn) return;
+    topBtn.addEventListener("click", function (e) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
